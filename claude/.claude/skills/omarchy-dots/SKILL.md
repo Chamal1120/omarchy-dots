@@ -42,10 +42,11 @@ a package, files sit at their path relative to `$HOME`.
 | `zsh` | `~/.zshenv`, `~/.zshrc`, `~/.config/zsh/omarchy.zsh` |
 | `nvim` | Every file in `~/.config/nvim/` except `lua/plugins/theme.lua` and `.gitignore` |
 | `local-scripts` | `~/.local/scripts/tsesh`, `~/.local/scripts/nightlight-sun` |
-| `systemd` | `~/.config/systemd/user/nightlight-sun.service`, `~/.config/systemd/user/nightlight-sun.timer` |
+| `systemd` | `~/.config/systemd/user/nightlight-sun.service` |
 | `claude` | `~/.claude/skills/omarchy-dots/SKILL.md`, `~/.claude/CLAUDE.md` |
 | `omarchy` | `~/.config/omarchy/hooks/theme-set.d/20-tmux-see-through`, `~/.config/omarchy/shell.json` |
 | `cliamp` | `~/.config/cliamp/config.toml` |
+| `cursor` | `~/.config/Cursor/User/keybindings.json`, `~/.config/Cursor/User/settings.json` |
 
 `themes/vague/shell.toml` is not a stow package. `scripts/install-theme.sh` deletes
 `~/.config/omarchy/themes/vague` and copies it fresh from a clone cached in
@@ -135,7 +136,7 @@ An unlinked file can hold changes a migration made, so check before replacing it
 | `zsh` | `zsh -n <file>`, then a new foot window. Foot runs zsh (`shell=` in `foot.ini`); Bash stays the login shell. `omarchy.zsh` ports Omarchy's Bash defaults by hand, so compare it with `$OMARCHY_PATH/default/bash/` after an update. |
 | `systemd` | `systemctl --user daemon-reload`, then `systemctl --user status <unit>` |
 
-`~/.config/hypr/hyprsunset.conf` is generated daily by `nightlight-sun`. Don't track or
+`~/.config/hypr/hyprsunset.conf` is generated at login by `nightlight-sun`. Don't track or
 edit it; change the script instead.
 
 Sourcing a tmux config does not remove binds deleted from it. Run `tmux unbind` for

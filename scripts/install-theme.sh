@@ -21,6 +21,11 @@ fi
 rm -rf -- "$theme"
 mkdir -p "$(dirname "$theme")"
 cp -a -- "$cache" "$theme"
-[[ -n $shell_toml ]] && cp -- "$shell_toml" "$theme/shell.toml"
+if [[ -n $shell_toml ]]; then
+  cp -- "$shell_toml" "$theme/shell.toml"
+  # Extra wallpapers kept next to shell.toml, added to the theme's own backgrounds.
+  extra="$(dirname "$shell_toml")/backgrounds"
+  [[ -d $extra ]] && cp -- "$extra"/* "$theme/backgrounds/"
+fi
 
 omarchy theme set "$name"

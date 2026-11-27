@@ -118,3 +118,19 @@ o.rebind("SUPER + T", "Toggle window floating/tiling", toggle_float)
 -- Dictation push-to-talk stays on Right Alt.
 hl.unbind("ALT + SPACE") -- was: Toggle dictation (if a backend is configured)
 o.bind("ALT + SPACE", "omacast launcher", hl.dsp.global("omacast:toggle"))
+
+-- Passthrough mode: Hyprland ignores its own binds so apps get every key,
+-- including Super combos. Used for the Android emulator's virtual camera
+-- (hold Super + mouse/WASD). SUPER + SHIFT + ESCAPE toggles it on and off.
+local function passthrough(on)
+  hl.dispatch(hl.dsp.submap(on and "passthrough" or "reset"))
+  hl.dispatch(hl.dsp.exec_cmd(on
+    and "notify-send -t 3000 'Passthrough on' 'Hyprland binds off. Super+Shift+Esc to exit.'"
+    or "notify-send -t 2000 'Passthrough off' 'Hyprland binds back on.'"))
+end
+
+hl.define_submap("passthrough", function()
+  hl.bind("SUPER + SHIFT + ESCAPE", function() passthrough(false) end, { description = "Exit passthrough mode" })
+end)
+
+o.bind("SUPER + SHIFT + ESCAPE", "Passthrough mode (apps get all keys)", function() passthrough(true) end)

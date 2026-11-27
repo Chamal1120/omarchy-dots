@@ -1,4 +1,4 @@
-PACKAGES := hypr tmux foot readline bash zsh nvim local-scripts claude systemd omarchy cliamp
+PACKAGES := hypr tmux foot readline bash zsh nvim local-scripts claude systemd omarchy cliamp cursor
 TARGET ?= $(HOME)
 
 .PHONY: rice

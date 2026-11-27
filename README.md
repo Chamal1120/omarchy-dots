@@ -31,12 +31,13 @@ make rice
 | `zsh` | `~/.zshenv`, `~/.zshrc`, `~/.config/zsh/omarchy.zsh` | Omarchy's Bash defaults ported to zsh (Omarchy ships none), vi mode with `[I]`/`[N]` indicator, the Bash overrides above, fast-syntax-highlighting. Needs `zsh` and the AUR `zsh-fast-syntax-highlighting` |
 | `nvim` | `~/.config/nvim/` | Full Neovim config: `Ctrl+F` opens tsesh, Telescope and Oil keys, no indent guides, bottom-line command mode, word highlights, side tree or top file bar, no which-key popups, manual completion, no inline diagnostic text, highlighted current diagnostic in the Trouble list, see-through Trouble window, Markdown shown as plain text (no hidden markup) |
 | `local-scripts` | `~/.local/scripts/tsesh` | Fuzzy-pick a project and open it in a tmux session |
-| `local-scripts` | `~/.local/scripts/nightlight-sun` | Writes `~/.config/hypr/hyprsunset.conf` so night light turns on at sunset and off at sunrise |
-| `systemd` | `~/.config/systemd/user/nightlight-sun.{service,timer}` | Runs `nightlight-sun` at login and daily at 00:05 |
+| `local-scripts` | `~/.local/scripts/nightlight-sun` | Writes `~/.config/hypr/hyprsunset.conf` so night light is on from 18:00 to 06:00, including after midnight |
+| `systemd` | `~/.config/systemd/user/nightlight-sun.service` | Runs `nightlight-sun` at login |
 | `claude` | `~/.claude/skills/omarchy-dots/SKILL.md`, `~/.claude/CLAUDE.md` | Teaches Claude Code to keep new configs in this repo, plus hard rules for every session |
 | `omarchy` | `~/.config/omarchy/hooks/theme-set.d/20-tmux-see-through` | After each theme switch, clears the solid background Omarchy gives tmux windows and panes so foot's see-through background shows |
 | `omarchy` | `~/.config/omarchy/shell.json` | Bar layout and widgets (NetCaptain, world clocks in Celsius, short date), idle timers, and the omacast launcher plugin. See [Notes](#notes) |
 | `cliamp` | `~/.config/cliamp/config.toml` | Starts the cliamp music player in the free Radio provider |
+| `cursor` | `~/.config/Cursor/User/keybindings.json`, `~/.config/Cursor/User/settings.json` | `Ctrl+L` clears the integrated terminal instead of opening Cursor's AI chat; relative line numbers; Omarchy theme |
 | `themes` (copied, not stowed) | `~/.config/omarchy/themes/vague/shell.toml` | Popup, menu, and notification opacity. Solid (`1.0`) for now; see [Glass effect](#glass-effect) |
 
 ## Keybinds (Only the changed ones)
@@ -66,6 +67,7 @@ make rice
 | `Space g d` | Neovim: go to definition |
 | `Space g r` | Neovim: go to references |
 | `Space g v` | Neovim: Git diff hunks (moved from `Space g d`) |
+| `Ctrl+L` | Cursor: clear the integrated terminal (Cursor's chat still gets it outside the terminal) |
 
 ## Glass effect
 

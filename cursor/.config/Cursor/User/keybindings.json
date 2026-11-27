@@ -1,0 +1,10 @@
+// Cursor binds Ctrl+L to its AI chat, which swallows it in the terminal.
+// Send Ctrl+L (form feed) to the shell instead so it clears the screen.
+[
+  {
+    "key": "ctrl+l",
+    "command": "workbench.action.terminal.sendSequence",
+    "args": { "text": "\u000c" },
+    "when": "terminalFocus"
+  }
+]

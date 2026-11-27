@@ -1,0 +1,9 @@
+{
+    "workbench.colorTheme": "Omarchy",
+    "window.autoDetectColorScheme": true,
+    "editor.lineNumbers": "relative",
+    "cursor.composer.queueMessageDefaultBehavior": "steer",
+    "cursor.composer.queueManualSendBehavior2": "steer",
+    "claudeCode.preferredLocation": "sidebar",
+    "claudeCode.hideOnboarding": true
+}
